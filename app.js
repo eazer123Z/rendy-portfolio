@@ -1,4 +1,4 @@
-// ── Three.js: Subtle floating dots ──
+// ── Three.js: subtle floating dots ──
 (function () {
   const canvas = document.getElementById('bg-canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
@@ -12,13 +12,11 @@
   const count = 600;
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(count * 3);
-
   for (let i = 0; i < count; i++) {
     pos[i * 3] = (Math.random() - 0.5) * 80;
     pos[i * 3 + 1] = (Math.random() - 0.5) * 60;
     pos[i * 3 + 2] = (Math.random() - 0.5) * 40;
   }
-
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
 
   const mat = new THREE.PointsMaterial({
@@ -33,7 +31,6 @@
   scene.add(points);
 
   const clock = new THREE.Clock();
-
   function animate() {
     requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
@@ -54,12 +51,10 @@
 (function () {
   const burger = document.getElementById('navBurger');
   const nav = document.getElementById('mobileNav');
-
   burger.addEventListener('click', () => {
     burger.classList.toggle('active');
     nav.classList.toggle('open');
   });
-
   nav.querySelectorAll('a').forEach((a) =>
     a.addEventListener('click', () => {
       burger.classList.remove('active');
@@ -68,15 +63,19 @@
   );
 })();
 
-// ── Nav scroll ──
+// ── Nav scroll bg ──
 (function () {
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
+    if (window.scrollY > 40) {
+      nav.classList.add('bg-surface/85', 'backdrop-blur-lg', 'border-b', 'border-border');
+    } else {
+      nav.classList.remove('bg-surface/85', 'backdrop-blur-lg', 'border-b', 'border-border');
+    }
   });
 })();
 
-// ── GSAP animations ──
+// ── GSAP scroll animations ──
 (function () {
   gsap.registerPlugin(ScrollTrigger);
 
@@ -96,7 +95,7 @@
     );
   });
 
-  // Work items stagger
+  // Work items slide in
   gsap.utils.toArray('.work-item').forEach((item, i) => {
     gsap.fromTo(
       item,

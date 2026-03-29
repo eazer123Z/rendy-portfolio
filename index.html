@@ -7,105 +7,183 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            surface: '#fafafa',
+            muted: '#999',
+            subtle: '#666',
+            border: '#e0e0e0',
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    /* Tailwind doesn't handle these — keep minimal custom CSS */
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.4; }
+    [data-animate] { opacity: 0; transform: translateY(24px); }
+
+    @keyframes scrollDown {
+      0% { top: -100%; }
+      50% { top: 0; }
+      100% { top: 100%; }
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #111;
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+
+    .work-item { transition: padding-left 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .work-item:hover { padding-left: 12px; }
+    .work-arrow { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s; }
+    .work-item:hover .work-arrow { transform: translateX(4px); color: #111; }
+
+    .link-underline { position: relative; }
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #111;
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .link-underline:hover::after { width: 100%; }
+
+    .mobile-nav {
+      transform: translateY(-100%);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+    }
+    .mobile-nav.open { transform: translateY(0); opacity: 1; }
+
+    .burger-line { transition: all 0.3s; }
+    .nav-burger.active .burger-line:first-child { transform: rotate(45deg) translate(2.5px, 2.5px); }
+    .nav-burger.active .burger-line:last-child { transform: rotate(-45deg) translate(2.5px, -2.5px); }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #e0e0e0; border-radius: 3px; }
+    ::selection { background: #111; color: #fafafa; }
+  </style>
 </head>
-<body>
+<body class="bg-surface text-black font-sans overflow-x-hidden">
+
   <canvas id="bg-canvas"></canvas>
 
-  <nav class="nav" id="nav">
-    <a href="#" class="nav-logo">rendy<span class="dot">.</span></a>
-    <div class="nav-links">
-      <a href="#work">work</a>
-      <a href="#about">about</a>
-      <a href="#contact">contact</a>
+  <!-- Nav -->
+  <nav id="nav" class="fixed top-0 left-0 right-0 h-16 z-50 flex items-center justify-between px-[clamp(24px,5vw,80px)] transition-all duration-300">
+    <a href="#" class="text-lg font-semibold tracking-tight">rendy<span class="opacity-30">.</span></a>
+
+    <div class="hidden md:flex gap-8">
+      <a href="#work" class="text-sm text-subtle hover:text-black transition-colors">work</a>
+      <a href="#about" class="text-sm text-subtle hover:text-black transition-colors">about</a>
+      <a href="#contact" class="text-sm text-subtle hover:text-black transition-colors">contact</a>
     </div>
-    <button class="nav-burger" id="navBurger" aria-label="Menu">
-      <span></span><span></span>
+
+    <button id="navBurger" class="md:hidden w-8 h-8 flex flex-col justify-center items-center gap-[6px] bg-transparent border-none cursor-pointer" aria-label="Menu">
+      <span class="burger-line block w-5 h-[1.5px] bg-black"></span>
+      <span class="burger-line block w-5 h-[1.5px] bg-black"></span>
     </button>
   </nav>
 
-  <div class="mobile-nav" id="mobileNav">
-    <a href="#work">work</a>
-    <a href="#about">about</a>
-    <a href="#contact">contact</a>
+  <!-- Mobile Nav -->
+  <div id="mobileNav" class="mobile-nav fixed top-16 left-0 right-0 bg-surface/95 backdrop-blur-lg z-40 flex flex-col p-6 gap-4 border-b border-border md:hidden">
+    <a href="#work" class="text-lg text-subtle">work</a>
+    <a href="#about" class="text-lg text-subtle">about</a>
+    <a href="#contact" class="text-lg text-subtle">contact</a>
   </div>
 
   <main>
     <!-- Hero -->
-    <section class="hero" id="hero">
-      <div class="hero-inner">
-        <p class="hero-label" data-animate>developer &amp; creator</p>
-        <h1 class="hero-title" data-animate data-delay="0.1">
-          Building digital<br/>experiences that<br/><em>matter.</em>
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-start px-[clamp(24px,5vw,80px)] relative z-10">
+      <div class="max-w-xl">
+        <p data-animate class="text-xs font-medium text-muted lowercase tracking-widest mb-6">developer &amp; creator</p>
+        <h1 data-animate data-delay="0.1" class="text-[clamp(36px,6vw,64px)] font-semibold leading-[1.15] tracking-[-2px] mb-6">
+          Building digital<br/>experiences that<br/><span class="opacity-25">matter.</span>
         </h1>
-        <p class="hero-desc" data-animate data-delay="0.2">
+        <p data-animate data-delay="0.2" class="text-base text-subtle leading-relaxed">
           Focused on clean code, modern design,<br/>and solving real problems.
         </p>
       </div>
-      <div class="hero-scroll" data-animate data-delay="0.4">
-        <div class="scroll-line"></div>
+      <div data-animate data-delay="0.4" class="absolute bottom-12 left-[clamp(24px,5vw,80px)]">
+        <div class="scroll-line relative w-px h-16 bg-border overflow-hidden"></div>
       </div>
     </section>
 
     <!-- Work -->
-    <section class="section" id="work">
-      <div class="container">
-        <h2 class="section-title" data-animate>Selected Work</h2>
-        <div class="work-list">
-          <a href="#" class="work-item" data-animate data-delay="0.1">
-            <span class="work-num">01</span>
-            <div class="work-info">
-              <h3>Portfolio Website</h3>
-              <p>Web · Design · Development</p>
+    <section id="work" class="section relative z-10 py-32">
+      <div class="max-w-3xl mx-auto px-[clamp(24px,5vw,80px)]">
+        <h2 data-animate class="text-xs font-medium text-muted lowercase tracking-widest mb-12">Selected Work</h2>
+        <div class="flex flex-col">
+          <a href="#" data-animate data-delay="0.1" class="work-item flex items-center gap-6 py-7 border-t border-border">
+            <span class="text-xs text-muted min-w-[24px]">01</span>
+            <div>
+              <h3 class="text-lg font-medium tracking-tight mb-1">Portfolio Website</h3>
+              <p class="text-xs text-muted">Web · Design · Development</p>
             </div>
-            <span class="work-arrow">→</span>
+            <span class="work-arrow ml-auto text-lg text-muted">→</span>
           </a>
-          <a href="#" class="work-item" data-animate data-delay="0.15">
-            <span class="work-num">02</span>
-            <div class="work-info">
-              <h3>IoT Dashboard</h3>
-              <p>Full Stack · Real-time · Data Viz</p>
+          <a href="#" data-animate data-delay="0.15" class="work-item flex items-center gap-6 py-7 border-t border-border">
+            <span class="text-xs text-muted min-w-[24px]">02</span>
+            <div>
+              <h3 class="text-lg font-medium tracking-tight mb-1">IoT Dashboard</h3>
+              <p class="text-xs text-muted">Full Stack · Real-time · Data Viz</p>
             </div>
-            <span class="work-arrow">→</span>
+            <span class="work-arrow ml-auto text-lg text-muted">→</span>
           </a>
-          <a href="#" class="work-item" data-animate data-delay="0.2">
-            <span class="work-num">03</span>
-            <div class="work-info">
-              <h3>REST API Service</h3>
-              <p>Backend · Auth · Documentation</p>
+          <a href="#" data-animate data-delay="0.2" class="work-item flex items-center gap-6 py-7 border-t border-border">
+            <span class="text-xs text-muted min-w-[24px]">03</span>
+            <div>
+              <h3 class="text-lg font-medium tracking-tight mb-1">REST API Service</h3>
+              <p class="text-xs text-muted">Backend · Auth · Documentation</p>
             </div>
-            <span class="work-arrow">→</span>
+            <span class="work-arrow ml-auto text-lg text-muted">→</span>
           </a>
+          <div class="border-t border-border"></div>
         </div>
       </div>
     </section>
 
     <!-- About -->
-    <section class="section section-alt" id="about">
-      <div class="container">
-        <h2 class="section-title" data-animate>About</h2>
-        <div class="about-grid">
-          <div class="about-text" data-animate data-delay="0.1">
-            <p>
+    <section id="about" class="relative z-10 py-32 bg-[#f2f2f2]">
+      <div class="max-w-3xl mx-auto px-[clamp(24px,5vw,80px)]">
+        <h2 data-animate class="text-xs font-medium text-muted lowercase tracking-widest mb-12">About</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+          <div data-animate data-delay="0.1">
+            <p class="text-[17px] text-subtle leading-[1.8] mb-4">
               I'm Rendy — a developer who cares about craft. I build things
               for the web with a focus on quality over quantity.
             </p>
-            <p>
+            <p class="text-[17px] text-subtle leading-[1.8]">
               Currently learning, building, and shipping. Always improving.
             </p>
           </div>
-          <div class="about-skills" data-animate data-delay="0.2">
-            <div class="skill-group">
-              <h4>Frontend</h4>
-              <p>HTML, CSS, JavaScript, React, Vue, GSAP, Three.js</p>
+          <div data-animate data-delay="0.2" class="flex flex-col gap-6">
+            <div>
+              <h4 class="text-xs font-medium text-muted lowercase tracking-widest mb-2">Frontend</h4>
+              <p class="text-sm text-subtle leading-relaxed">HTML, CSS, JavaScript, React, Vue, GSAP, Three.js</p>
             </div>
-            <div class="skill-group">
-              <h4>Backend</h4>
-              <p>Node.js, Python, Go, SQL, NoSQL</p>
+            <div>
+              <h4 class="text-xs font-medium text-muted lowercase tracking-widest mb-2">Backend</h4>
+              <p class="text-sm text-subtle leading-relaxed">Node.js, Python, Go, SQL, NoSQL</p>
             </div>
-            <div class="skill-group">
-              <h4>Tools</h4>
-              <p>Git, Docker, Linux, CI/CD</p>
+            <div>
+              <h4 class="text-xs font-medium text-muted lowercase tracking-widest mb-2">Tools</h4>
+              <p class="text-sm text-subtle leading-relaxed">Git, Docker, Linux, CI/CD</p>
             </div>
           </div>
         </div>
@@ -113,25 +191,26 @@
     </section>
 
     <!-- Contact -->
-    <section class="section" id="contact">
-      <div class="container">
-        <h2 class="section-title" data-animate>Get in Touch</h2>
-        <div class="contact-content" data-animate data-delay="0.1">
-          <p class="contact-desc">
+    <section id="contact" class="relative z-10 py-32">
+      <div class="max-w-3xl mx-auto px-[clamp(24px,5vw,80px)]">
+        <h2 data-animate class="text-xs font-medium text-muted lowercase tracking-widest mb-12">Get in Touch</h2>
+        <div data-animate data-delay="0.1">
+          <p class="text-[17px] text-subtle leading-[1.8] mb-8 max-w-md">
             Open for projects, collaborations, or just a conversation.
           </p>
-          <div class="contact-links">
-            <a href="https://github.com/eazer123Z" target="_blank" rel="noopener">GitHub</a>
-            <a href="mailto:rendy@example.com">Email</a>
-            <a href="https://linkedin.com/in/rendy" target="_blank" rel="noopener">LinkedIn</a>
+          <div class="flex gap-8">
+            <a href="https://github.com/eazer123Z" target="_blank" rel="noopener" class="link-underline text-sm text-subtle hover:text-black transition-colors">GitHub</a>
+            <a href="mailto:rendy@example.com" class="link-underline text-sm text-subtle hover:text-black transition-colors">Email</a>
+            <a href="https://linkedin.com/in/rendy" target="_blank" rel="noopener" class="link-underline text-sm text-subtle hover:text-black transition-colors">LinkedIn</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <span>© 2026 Rendy</span>
+  <!-- Footer -->
+  <footer class="relative z-10 py-8 px-[clamp(24px,5vw,80px)] border-t border-border">
+    <span class="text-xs text-muted">© 2026 Rendy</span>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
