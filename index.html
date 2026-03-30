@@ -1,326 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rendy — Portfolio</title>
+  <title>Zer - Portfolio Sederhana</title>
+  <meta name="description" content="Portfolio sederhana Zer / Rendy Aulia Nur - coding, IoT, riset, dan web apps." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    * { font-family: 'Inter', system-ui, sans-serif; }
-    html { scroll-behavior: smooth; }
-    #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35; }
-    [data-a] { opacity: 0; transform: translateY(30px); }
-
-    @keyframes scrollPulse {
-      0% { top: -100%; }
-      50% { top: 0; }
-      100% { top: 100%; }
-    }
-
-    .scroll-line::after {
-      content: '';
-      position: absolute;
-      top: -100%;
-      left: 0;
-      width: 1px;
-      height: 100%;
-      background: #1a1a1a;
-      animation: scrollPulse 2.2s ease-in-out infinite;
-    }
-
-    .work-row { transition: padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-    .work-row:hover { padding-left: 16px; }
-    .work-arrow {
-      opacity: 0;
-      transform: translateX(-8px);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .work-row:hover .work-arrow { opacity: 1; transform: translateX(0); }
-
-    .hover-line { position: relative; }
-    .hover-line::after {
-      content: '';
-      position: absolute;
-      bottom: -3px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: currentColor;
-      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hover-line:hover::after { width: 100%; }
-
-    .mobile-nav {
-      transform: translateY(-100%);
-      opacity: 0;
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
-    }
-    .mobile-nav.open { transform: translateY(0); opacity: 1; }
-
-    ::selection { background: #1a1a1a; color: #fafafa; }
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 2px; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="bg-white text-neutral-900 antialiased overflow-x-hidden">
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
 
-  <canvas id="bg-canvas"></canvas>
-
-  <!-- ═══ NAV ═══ -->
-  <nav id="nav" class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center justify-between px-6 md:px-12 lg:px-20 transition-all duration-300">
-    <a href="#" class="text-[17px] font-semibold tracking-tight">rendy<span class="text-neutral-300">.</span></a>
-
-    <div class="hidden md:flex items-center gap-10">
-      <a href="#work" class="text-[13px] font-medium text-neutral-400 hover:text-neutral-900 transition-colors">work</a>
-      <a href="#about" class="text-[13px] font-medium text-neutral-400 hover:text-neutral-900 transition-colors">about</a>
-      <a href="#contact" class="text-[13px] font-medium text-neutral-400 hover:text-neutral-900 transition-colors">contact</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">Zer<span>.</span></a>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#signals">Signals</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <button id="navBurger" class="md:hidden flex flex-col gap-[5px] bg-transparent border-0 p-2 cursor-pointer" aria-label="Menu">
-      <span class="burger-line block w-5 h-[1.5px] bg-neutral-900 transition-all duration-300"></span>
-      <span class="burger-line block w-5 h-[1.5px] bg-neutral-900 transition-all duration-300"></span>
-    </button>
-  </nav>
-
-  <!-- Mobile Nav -->
-  <div id="mobileNav" class="mobile-nav fixed top-16 inset-x-0 bg-white/95 backdrop-blur-xl z-40 flex flex-col px-6 py-8 gap-5 border-b border-neutral-100 md:hidden">
-    <a href="#work" class="text-xl text-neutral-500 hover:text-neutral-900 transition-colors">work</a>
-    <a href="#about" class="text-xl text-neutral-500 hover:text-neutral-900 transition-colors">about</a>
-    <a href="#contact" class="text-xl text-neutral-500 hover:text-neutral-900 transition-colors">contact</a>
-  </div>
-
-  <main>
-    <!-- ═══ HERO ═══ -->
-    <section class="min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-20 relative z-10">
-      <div class="max-w-2xl">
-        <p data-a class="text-xs font-medium text-neutral-400 tracking-[0.2em] uppercase mb-8">developer &amp; creator</p>
-
-        <h1 data-a data-d="0.1" class="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-8">
-          Building digital<br/>
-          experiences that<br/>
-          <span class="text-neutral-300">matter.</span>
-        </h1>
-
-        <p data-a data-d="0.2" class="text-lg text-neutral-500 leading-relaxed max-w-md">
-          Focused on clean code, modern design, and solving real problems with technology.
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Coding-focused builder · Asia/Makassar</p>
+        <h1>Zer / Rendy Aulia Nur</h1>
+        <p class="lead">
+          Gue bangun hal-hal yang kepake: web apps, IoT dashboard, eksperimen data, dan kerjaan yang
+          nyambung antara coding, riset, sama dunia nyata.
         </p>
-
-        <div data-a data-d="0.3" class="flex gap-4 mt-10">
-          <a href="#work" class="inline-flex items-center gap-2 px-6 py-3 bg-neutral-900 text-white text-sm font-medium rounded-full hover:bg-neutral-800 transition-colors">
-            View work
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="#contact" class="inline-flex items-center px-6 py-3 text-sm font-medium text-neutral-600 border border-neutral-200 rounded-full hover:border-neutral-400 hover:text-neutral-900 transition-all">
-            Say hello
-          </a>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#projects">Lihat project</a>
+          <a class="btn btn-ghost" href="https://github.com/eazer123Z" target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>
+      <aside class="hero-card card">
+        <p class="card-label">Snapshot</p>
+        <ul class="meta-list">
+          <li><span>Fokus</span><strong>Coding</strong></li>
+          <li><span>Vibe</span><strong>Santai, jujur, langsung</strong></li>
+          <li><span>Minat</span><strong>IoT, web apps, riset</strong></li>
+          <li><span>Stack</span><strong>GitHub, Vercel, Google Workspace</strong></li>
+        </ul>
+      </aside>
+    </section>
 
-      <!-- Scroll indicator -->
-      <div data-a data-d="0.5" class="absolute bottom-10 left-6 md:left-12 lg:left-20 flex flex-col items-center gap-3">
-        <div class="scroll-line relative w-px h-14 overflow-hidden bg-neutral-200"></div>
+    <section id="about" class="container section two-col">
+      <div>
+        <p class="section-tag">About</p>
+        <h2>Ngebangun, belajar, dan nge-ship hal yang real.</h2>
+      </div>
+      <div class="stack-text">
+        <p>
+          Dari sinyal yang keliatan di workspace, repo, Drive, dan dokumen riset, fokus kerja Zer lagi banyak
+          muter di sekitar <strong>IoTzy</strong>, portfolio pribadi, pelacakan data, dan topik energi / smart systems.
+        </p>
+        <p>
+          Ada jejak kerja akademik juga — proposal skripsi, dokumen konsumsi listrik, sampai referensi IoT,
+          MQTT, ESP32, TensorFlow.js, dan dataset computer vision. Jadi profil ini bukan cuma "anak web",
+          tapi builder yang nyambung antara software, device, dan analisis.
+        </p>
       </div>
     </section>
 
-    <!-- ═══ WORK ═══ -->
-    <section id="work" class="relative z-10 py-24 md:py-32">
-      <div class="max-w-3xl mx-auto px-6 md:px-12 lg:px-20">
-        <h2 data-a class="text-xs font-medium text-neutral-400 tracking-[0.2em] uppercase mb-12">Selected Work</h2>
-
-        <div class="divide-y divide-neutral-100">
-          <a href="#" data-a data-d="0.05" class="work-row flex items-center gap-6 py-8 group">
-            <span class="text-sm text-neutral-300 font-mono w-6">01</span>
-            <div class="flex-1">
-              <h3 class="text-lg font-semibold tracking-tight group-hover:text-neutral-600 transition-colors">Portfolio Website</h3>
-              <p class="text-sm text-neutral-400 mt-1">Web · Design · Development</p>
-            </div>
-            <span class="work-arrow text-neutral-400 text-xl">→</span>
-          </a>
-
-          <a href="#" data-a data-d="0.1" class="work-row flex items-center gap-6 py-8 group">
-            <span class="text-sm text-neutral-300 font-mono w-6">02</span>
-            <div class="flex-1">
-              <h3 class="text-lg font-semibold tracking-tight group-hover:text-neutral-600 transition-colors">IoT Dashboard</h3>
-              <p class="text-sm text-neutral-400 mt-1">Full Stack · Real-time · Data Visualization</p>
-            </div>
-            <span class="work-arrow text-neutral-400 text-xl">→</span>
-          </a>
-
-          <a href="#" data-a data-d="0.15" class="work-row flex items-center gap-6 py-8 group">
-            <span class="text-sm text-neutral-300 font-mono w-6">03</span>
-            <div class="flex-1">
-              <h3 class="text-lg font-semibold tracking-tight group-hover:text-neutral-600 transition-colors">REST API Service</h3>
-              <p class="text-sm text-neutral-400 mt-1">Backend · Authentication · Documentation</p>
-            </div>
-            <span class="work-arrow text-neutral-400 text-xl">→</span>
-          </a>
+    <section id="projects" class="container section">
+      <div class="section-head">
+        <div>
+          <p class="section-tag">Selected projects</p>
+          <h2>Beberapa project yang paling keliatan aktif.</h2>
         </div>
+      </div>
+      <div class="project-grid">
+        <article class="card project-card">
+          <p class="project-no">01</p>
+          <h3>iotzy-web</h3>
+          <p>Front-facing web project yang kelihatan paling baru aktif di repo dan Vercel.</p>
+          <a href="https://github.com/eazer123Z/iotzy-web" target="_blank" rel="noreferrer">Buka repo</a>
+        </article>
+        <article class="card project-card">
+          <p class="project-no">02</p>
+          <h3>rendy-portfolio</h3>
+          <p>Rumah digital pribadi buat naruh identitas, project, dan arah kerja yang lagi dibangun.</p>
+          <a href="https://github.com/eazer123Z/rendy-portfolio" target="_blank" rel="noreferrer">Buka repo</a>
+        </article>
+        <article class="card project-card">
+          <p class="project-no">03</p>
+          <h3>iotzy-next</h3>
+          <p>IoTzy Smart Home Dashboard - Next.js v3.0. Nunjukin minat kuat ke smart-home + realtime UI.</p>
+          <a href="https://github.com/eazer123Z/iotzy-next" target="_blank" rel="noreferrer">Buka repo</a>
+        </article>
+        <article class="card project-card">
+          <p class="project-no">04</p>
+          <h3>indodax-tracker</h3>
+          <p>Project yang nunjukin rasa penasaran ke monitoring data, market signal, dan tool yang praktis.</p>
+          <a href="https://github.com/eazer123Z/indodax-tracker" target="_blank" rel="noreferrer">Buka repo</a>
+        </article>
       </div>
     </section>
 
-    <!-- ═══ ABOUT ═══ -->
-    <section id="about" class="relative z-10 py-24 md:py-32 bg-neutral-50 border-y border-neutral-100">
-      <div class="max-w-3xl mx-auto px-6 md:px-12 lg:px-20">
-        <h2 data-a class="text-xs font-medium text-neutral-400 tracking-[0.2em] uppercase mb-12">About</h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-12 md:gap-16">
-          <div data-a data-d="0.1" class="md:col-span-3">
-            <p class="text-[17px] text-neutral-600 leading-[1.85] mb-5">
-              I'm Rendy — a developer who cares about craft. I build things for the web with a focus on quality over quantity.
-            </p>
-            <p class="text-[17px] text-neutral-600 leading-[1.85]">
-              Currently learning, building, and shipping. Always looking for ways to improve and create meaningful work.
-            </p>
-          </div>
-
-          <div data-a data-d="0.2" class="md:col-span-2 flex flex-col gap-8">
-            <div>
-              <h4 class="text-xs font-medium text-neutral-400 tracking-[0.15em] uppercase mb-3">Frontend</h4>
-              <p class="text-sm text-neutral-500 leading-relaxed">HTML, CSS, JavaScript, React, Vue, GSAP, Three.js</p>
-            </div>
-            <div>
-              <h4 class="text-xs font-medium text-neutral-400 tracking-[0.15em] uppercase mb-3">Backend</h4>
-              <p class="text-sm text-neutral-500 leading-relaxed">Node.js, Python, Go, SQL, NoSQL</p>
-            </div>
-            <div>
-              <h4 class="text-xs font-medium text-neutral-400 tracking-[0.15em] uppercase mb-3">Tools</h4>
-              <p class="text-sm text-neutral-500 leading-relaxed">Git, Docker, Linux, CI/CD</p>
-            </div>
-          </div>
+    <section id="signals" class="container section">
+      <div class="section-head">
+        <div>
+          <p class="section-tag">Current signals</p>
+          <h2>Apa yang lagi kebaca dari ritme kerja sekarang.</h2>
         </div>
       </div>
-    </section>
-
-    <!-- ═══ CONTACT ═══ -->
-    <section id="contact" class="relative z-10 py-24 md:py-32">
-      <div class="max-w-3xl mx-auto px-6 md:px-12 lg:px-20">
-        <h2 data-a class="text-xs font-medium text-neutral-400 tracking-[0.2em] uppercase mb-12">Get in Touch</h2>
-
-        <div data-a data-d="0.1" class="max-w-lg">
-          <p class="text-[17px] text-neutral-600 leading-[1.85] mb-10">
-            Open for projects, collaborations, or just a conversation. Feel free to reach out.
+      <div class="signals-grid">
+        <article class="card signal-card">
+          <h3>Academic & revision mode</h3>
+          <p>
+            Ada jejak email soal submission dan unsuitable submission dari IJPEDS. Itu nunjukin lagi ada fase
+            kirim, revisi, atau evaluasi kerja akademik.
           </p>
+        </article>
+        <article class="card signal-card">
+          <h3>Security-aware</h3>
+          <p>
+            Email terbaru juga kena alert keamanan Google. Jadi sisi operasional akun dan keamanan digital
+            lagi relevan banget buat workflow sehari-hari.
+          </p>
+        </article>
+        <article class="card signal-card">
+          <h3>IoT + data + energy</h3>
+          <p>
+            Dari Drive dan Docs, keliatan ada fokus ke konsumsi listrik, proposal skripsi, ESP32, MQTT,
+            TensorFlow.js, dan referensi IoT lain.
+          </p>
+        </article>
+        <article class="card signal-card">
+          <h3>Ship, don’t just collect ideas</h3>
+          <p>
+            Repo aktif dan project Vercel nunjukin ritme yang bukan cuma belajar, tapi juga deploy dan beneran
+            ngerilis hasil kerja.
+          </p>
+        </article>
+      </div>
+    </section>
 
-          <div class="flex flex-wrap gap-8">
-            <a href="https://github.com/eazer123Z" target="_blank" rel="noopener" class="hover-line text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">GitHub ↗</a>
-            <a href="mailto:rendy@example.com" class="hover-line text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Email ↗</a>
-            <a href="https://linkedin.com/in/rendy" target="_blank" rel="noopener" class="hover-line text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">LinkedIn ↗</a>
-          </div>
+    <section class="container section two-col compact">
+      <div>
+        <p class="section-tag">Tools & flow</p>
+        <h2>Workflow yang paling nyambung sekarang.</h2>
+      </div>
+      <div class="pill-wrap">
+        <span class="pill">GitHub</span>
+        <span class="pill">Vercel</span>
+        <span class="pill">Telegram bot</span>
+        <span class="pill">Gmail</span>
+        <span class="pill">Google Drive</span>
+        <span class="pill">Google Docs</span>
+        <span class="pill">Google Calendar</span>
+        <span class="pill">IoT / MQTT / ESP32</span>
+        <span class="pill">Research workflow</span>
+      </div>
+    </section>
+
+    <section id="contact" class="container section contact-section">
+      <div class="card contact-card">
+        <p class="section-tag">Contact</p>
+        <h2>Mau lihat lebih banyak atau ngobrol project?</h2>
+        <p>
+          Tempat paling jelas buat mulai adalah GitHub. Link lain bisa ditambah belakangan sesuai kebutuhan.
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-solid" href="https://github.com/eazer123Z" target="_blank" rel="noreferrer">GitHub Profile</a>
+          <a class="btn btn-ghost" href="mailto:rendyaulianur@gmail.com">Email</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ═══ FOOTER ═══ -->
-  <footer class="relative z-10 py-8 px-6 md:px-12 lg:px-20 border-t border-neutral-100">
-    <div class="max-w-3xl mx-auto flex items-center justify-between">
-      <span class="text-xs text-neutral-400">© 2026 Rendy</span>
-      <span class="text-xs text-neutral-300">Built with care</span>
-    </div>
+  <footer class="site-footer container">
+    <p>Built automatically with connected workspace signals · 2026</p>
   </footer>
 
-  <!-- ═══ SCRIPTS ═══ -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script>
-    // ── Three.js: subtle dots ──
-    (function () {
-      const canvas = document.getElementById('bg-canvas');
-      const r = new THREE.WebGLRenderer({ canvas, alpha: true });
-      r.setSize(window.innerWidth, window.innerHeight);
-      r.setPixelRatio(Math.min(devicePixelRatio, 2));
-
-      const scene = new THREE.Scene();
-      const cam = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 500);
-      cam.position.z = 40;
-
-      const n = 500;
-      const geo = new THREE.BufferGeometry();
-      const pos = new Float32Array(n * 3);
-      for (let i = 0; i < n; i++) {
-        pos[i * 3]     = (Math.random() - 0.5) * 80;
-        pos[i * 3 + 1] = (Math.random() - 0.5) * 60;
-        pos[i * 3 + 2] = (Math.random() - 0.5) * 40;
-      }
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      scene.add(new THREE.Points(geo, new THREE.PointsMaterial({
-        size: 0.12, color: 0xbbbbbb, transparent: true, opacity: 0.6, sizeAttenuation: true
-      })));
-
-      const clock = new THREE.Clock();
-      (function loop() {
-        requestAnimationFrame(loop);
-        const t = clock.getElapsedTime();
-        scene.rotation.y = t * 0.012;
-        scene.rotation.x = t * 0.006;
-        r.render(scene, cam);
-      })();
-
-      addEventListener('resize', () => {
-        cam.aspect = innerWidth / innerHeight;
-        cam.updateProjectionMatrix();
-        r.setSize(innerWidth, innerHeight);
-      });
-    })();
-
-    // ── Mobile nav ──
-    (function () {
-      const b = document.getElementById('navBurger');
-      const m = document.getElementById('mobileNav');
-      b.addEventListener('click', () => { b.classList.toggle('active'); m.classList.toggle('open'); });
-      m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { b.classList.remove('active'); m.classList.remove('open'); }));
-    })();
-
-    // ── Nav scroll ──
-    (function () {
-      const nav = document.getElementById('nav');
-      addEventListener('scroll', () => {
-        if (scrollY > 50) {
-          nav.classList.add('bg-white/80', 'backdrop-blur-xl', 'border-b', 'border-neutral-100');
-        } else {
-          nav.classList.remove('bg-white/80', 'backdrop-blur-xl', 'border-b', 'border-neutral-100');
-        }
-      });
-    })();
-
-    // ── GSAP ──
-    (function () {
-      gsap.registerPlugin(ScrollTrigger);
-
-      document.querySelectorAll('[data-a]').forEach(el => {
-        const d = parseFloat(el.dataset.d) || 0;
-        gsap.fromTo(el,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.8, delay: d, ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
-          }
-        );
-      });
-
-      // Work rows stagger in
-      gsap.utils.toArray('.work-row').forEach((row, i) => {
-        gsap.fromTo(row,
-          { opacity: 0, x: -16 },
-          { opacity: 1, x: 0, duration: 0.6, delay: 0.15 + i * 0.1, ease: 'power3.out',
-            scrollTrigger: { trigger: row, start: 'top 92%', once: true }
-          }
-        );
-      });
-    })();
-
-    // ── Smooth scroll ──
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        e.preventDefault();
-        const t = document.querySelector(a.getAttribute('href'));
-        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-  </script>
+  <script src="./script.js"></script>
 </body>
 </html>
